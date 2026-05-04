@@ -50,7 +50,7 @@ If a router `i` finds a cheaper path to destination `j` by routing its traffic t
 ## 🔗 Live Deployment
 
 The web visualizer is deployed and can be interacted with live here:
-**[Insert Deployment Link Here]**
+**[https://protocol-woad.vercel.app/](https://protocol-woad.vercel.app/)**
 
 ---
 *Created as an academic networking mini-project.*
