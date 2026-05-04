@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise RIP Routing Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <header class="app-header glass-panel">
+        <div class="header-content">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#gradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#3b82f6" />
+                            <stop offset="100%" stop-color="#8b5cf6" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path>
+                </svg>
+                <div>
+                    <h1>Advanced RIP Protocol Simulator</h1>
+                    <p>Bellman-Ford Distance Vector Routing</p>
+                </div>
+            </div>
+            <div class="algorithm-badge">
+                <code>D(i, j) = min [ D(i, k) + D(k, j) ]</code>
+                <span class="tooltip">Distance to j equals the minimum of (Distance to neighbor k + Neighbor k's distance to j)</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <!-- Main Simulation Canvas Area -->
+        <div class="layout-left">
+            <section class="panel topology-panel glass-panel">
+                <div class="panel-header">
+                    <h2>Neighborhood Map (Network)</h2>
+                    <div class="controls">
+                        <button id="btn-start" class="btn primary glow">Start Simulation</button>
+                        <button id="btn-next" class="btn secondary" disabled>Next Round</button>
+                        <button id="btn-auto" class="btn secondary" disabled>Auto Run</button>
+                        <button id="btn-reset" class="btn danger">Reset</button>
+                    </div>
+                </div>
+                <div class="topology-container" id="topology-container">
+                    <svg id="links-svg"></svg>
+                    <!-- Routers injected via JS -->
+                </div>
+            </section>
+
+            <!-- Live Explanation Panel -->
+            <section class="panel explanation-panel glass-panel">
+                <h2>Live System Insights</h2>
+                <div class="insight-content" id="insight-content">
+                    <div class="insight-placeholder">
+                        <span class="pulse-dot"></span>
+                        <p>Waiting to start... The system is currently initialized with only direct neighbor connections. Distances to non-neighbors are set to Infinity (INF).</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Data & Metrics Area -->
+        <div class="layout-right">
+            <!-- Convergence Metrics -->
+            <section class="panel metrics-panel glass-panel">
+                <h2>Simulation Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-title">Current Round</div>
+                        <div class="metric-value" id="val-round">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">System Status</div>
+                        <div class="metric-value status-text" id="val-status">Standby</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">Total Updates</div>
+                        <div class="metric-value highlight" id="val-updates">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deep Dive Routing Table -->
+            <section class="panel routing-panel glass-panel">
+                <h2>Friend's Memory (Routing Table)</h2>
+                <p class="subtitle">Select a circular router node to view its secret delivery guide.</p>
+                <div class="router-selector" id="selected-router-header">
+                    <div class="router-badge" id="selected-router-name">No Friend Selected</div>
+                </div>
+                <div class="table-container">
+                    <table id="routing-table">
+                        <thead>
+                            <tr>
+                                <th>Destination Friend</th>
+                                <th>Cost (Minutes)</th>
+                                <th>Who to give it to next? (Hop)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td colspan="3" class="empty-state">Click a circular router node to inspect</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Technical Logs -->
+            <section class="panel log-panel glass-panel">
+                <h2>Event Logs</h2>
+                <div class="log-container" id="log-container">
+                    <div class="log-entry system">[SYSTEM] Memory initialized. Ready.</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
